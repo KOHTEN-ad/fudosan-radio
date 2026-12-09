@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd">
+<channel>
+  <title>街を読み解く 不動産ラジオ</title>
+  <link>https://KOHTEN-ad.github.io/fudosan-radio/</link>
+  <language>ja</language>
+  <description>デベロッパー・都市開発・建築を、初学者向けに毎日わかりやすく解説する自分用の学習ラジオ。台本はAIが作成しています。 音声：VOICEVOX:青山龍星／BGM：自作</description>
+  <itunes:author>街を読み解く 不動産ラジオ</itunes:author>
+  <itunes:image href="https://KOHTEN-ad.github.io/fudosan-radio/cover.png"/>
+  <itunes:explicit>false</itunes:explicit>
+  <itunes:block>Yes</itunes:block>
+  <item>
+    <title>【基礎】不動産屋さん、実は何してる？4つの仕事を1本で解説</title>
+    <description>「不動産＝家を売る人」と思っていませんか？実は開発・賃貸・売買仲介・管理の4つの仕事があります。それぞれ何をして、どう儲けているのか。デベロッパー志望の学生にも役立つ視点で、街を読み解く不動産ラジオが基礎から解説します。
+
+音声：VOICEVOX:青山龍星／BGM：自作</description>
+    <enclosure url="https://github.com/KOHTEN-ad/fudosan-radio/releases/download/2026-12-10/2026-12-10-1.mp3" length="5722846" type="audio/mpeg"/>
+    <guid isPermaLink="false">2026-12-10-1</guid>
+    <pubDate>Thu, 10 Dec 2026 01:07:54 +0900</pubDate>
+    <itunes:duration>715</itunes:duration>
+  </item>
+</channel>
+</rss>
