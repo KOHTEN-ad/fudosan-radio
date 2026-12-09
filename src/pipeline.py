@@ -61,6 +61,8 @@ def deepseek(system, user, json_mode=True, max_tokens=8000, temperature=0.8):
         "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
         "max_tokens": max_tokens,
         "temperature": temperature,
+        "stream": False,
+        "thinking": {"type": "disabled"},
     }
     if json_mode:
         body["response_format"] = {"type": "json_object"}
