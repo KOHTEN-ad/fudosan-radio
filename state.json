@@ -1,5 +1,5 @@
 {
- "basic_index": 1,
+ "basic_index": 0,
  "case_index": 0,
  "episodes": [
   {
@@ -12,5 +12,15 @@
    "duration": 715.28
   }
  ],
- "used_news": []
+ "used_news": [],
+ "learned": [
+  {
+   "concept": "不動産業の4つの仕事（開発・賃貸・仲介・管理）",
+   "ep": "2026-12-10-1"
+  },
+  {
+   "concept": "開発と賃貸の稼ぎ方の違い",
+   "ep": "2026-12-10-1"
+  }
+ ]
 }

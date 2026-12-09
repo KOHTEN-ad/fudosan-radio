@@ -4,7 +4,7 @@
 
 | 工程 | 担当 |
 |---|---|
-| テーマ選び | `config/curriculum.md`（基礎・1日3本）、`config/cases.md`（事例・1日1本）、Googleニュース（ニュース解説・1日1本） |
+| テーマ選び | `config/curriculum.md`（本編・1日3本）、`config/cases.md`（事例・1日1本）、Googleニュース（ニュース解説・1日1本） |
 | 台本 | DeepSeek（`prompts/style_guide.md` と `prompts/writer.md` の型） |
 | 事実チェック | DeepSeek（`prompts/fact_checker.md`）。直した箇所は `scripts/*.json` の `fact_notes` に残る |
 | 読み上げ | VOICEVOX（青山龍星）。読み間違いは `config/reading_dict.tsv` に足す |

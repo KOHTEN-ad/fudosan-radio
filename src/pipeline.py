@@ -138,8 +138,45 @@ def fetch_news(state, limit=12):
     return uniq[:limit]
 
 
+def current_level(state):
+    """これまでに作った本数から今のレベルを決める（config/levels.json）。"""
+    levels = json.loads((CFG / "levels.json").read_text(encoding="utf-8"))["levels"]
+    n = len(state["episodes"])
+    cur = levels[0]
+    for lv in levels:
+        if n >= lv["from_episode"]:
+            cur = lv
+    return cur
+
+
+def extend_curriculum(state, basics):
+    """本編を一周しそうになったら、学んだ概念をふまえた一段上のテーマをDeepSeekに足してもらう。"""
+    lv = current_level(state)
+    done = [e["title"] for e in state["episodes"]]
+    user = json.dumps({
+        "これまでの回のタイトル": done[-200:],
+        "聞き手がすでに理解している概念": [c["concept"] for c in state.get("learned", [])][-300:],
+        "次のレベル": lv,
+        "依頼": "上の概念を前提に、一段深い応用テーマを30個、やさしい順に並べて出してください。"
+                "複数の概念を組み合わせて考える問い、業界の論争点、数字で検証する問い、国内外の比較を混ぜる。"
+                "既出のテーマの言い換えは不可。各テーマは「問い：副題」の形で40字前後。",
+        "出力形式(json)": {"section": "第N部の名前", "topics": ["..."]},
+    }, ensure_ascii=False)
+    d = deepseek("あなたは不動産・都市開発の学習番組の編成担当です。", user, max_tokens=4000)
+    sec = d.get("section", "応用編")
+    new = [{"section": sec, "topic": t} for t in d.get("topics", []) if isinstance(t, str)]
+    state.setdefault("extra_topics", []).extend(new)
+    log(f"応用テーマを{len(new)}本追加:", sec)
+
+
 def plan_today(state):
     basics = load_yaml_list(CFG / "curriculum.md")
+    if state["basic_index"] + 3 >= len(basics) + len(state.get("extra_topics", [])):
+        try:
+            extend_curriculum(state, basics)
+        except Exception as e:  # noqa: BLE001
+            log("応用テーマの追加に失敗（本編を最初から回します）:", e)
+    basics = basics + state.get("extra_topics", [])
     cases = load_yaml_list(CFG / "cases.md")
     mix = SETTINGS["daily_mix"]  # 例 {"basic": 3, "case": 1, "news": 1}
     n_total = int(os.environ.get("EPISODES", sum(mix.values())))
@@ -166,25 +203,61 @@ def plan_today(state):
 
 # ---------------------------------------------------------------- 台本
 def write_script(ep, state):
+    """2段階で書く：①設計図（構成・論点・数字）→ ②パートごとに本文。長さと深さを安定させるため。"""
     style = (PROMPTS / "style_guide.md").read_text(encoding="utf-8")
     writer = (PROMPTS / "writer.md").read_text(encoding="utf-8")
+    system = style + "\n\n" + writer
     recent = [e["title"] for e in state["episodes"][-30:]]
+    learned = [c["concept"] for c in state.get("learned", [])][-200:]
+    lv = current_level(state)
+    target = SETTINGS["target_chars"]
     brief = {
-        "回の種類": {"basic": "基礎講座", "case": "事例研究", "news": "ニュース解説"}[ep["kind"]],
+        "今のレベル（この水準で書く）": lv,
+        "聞き手がこれまでの回で理解済みの概念（説明し直さない。使うときは『前に話した〜』と一言で触れて、その先へ進む。今日のテーマとつながる概念は積極的に組み合わせる）": learned,
+        "回の種類": {"basic": "本編", "case": "事例研究", "news": "ニュース解説"}[ep["kind"]],
         "シリーズ": ep["section"],
         "テーマ": ep["topic"],
-        "目標文字数": SETTINGS["target_chars"],
-        "最近の回のタイトル（重複を避け、必要なら『前に話した〜』とつなげる）": recent,
+        "目標文字数": target,
+        "最近の回のタイトル（重複を避ける）": recent,
         "今日の日付": dt.datetime.now(JST).strftime("%Y年%m月%d日"),
     }
     if ep["kind"] == "news":
         brief["材料記事（見出しと要約。ここにない数字や事実は作らない）"] = ep["news"]
-    user = "次の回の台本を書いてください。\n" + json.dumps(brief, ensure_ascii=False, indent=1)
-    d = deepseek(style + "\n\n" + writer, user, max_tokens=12000)
-    script = d.get("script", "")
-    if isinstance(script, list):
-        script = "\n\n".join(script)
-    return {"title": d.get("title", ep["topic"]), "summary": d.get("summary", ""), "script": script}
+    plan_req = ("次の回の『設計図』だけを作ってください（本文はまだ書かない）。\n"
+                + json.dumps(brief, ensure_ascii=False, indent=1)
+                + "\n\n出力(json)：{\"title\":\"30字以内の問いかけ型\",\"summary\":\"説明欄用100〜150字\","
+                  "\"core_phrase\":\"今日の核になる短い言い回し\",\"concepts\":[\"新しく理解させる概念3〜6個\"],"
+                  "\"sections\":[{\"name\":\"パート名\",\"role\":\"つかみ/目次/本題1/本題2/本題3/見立てと反対の見方/まとめと締め\","
+                  "\"points\":[\"このパートで言う具体的な中身。仕組み・数字のモデル計算・実例・たとえ話を具体的に\"],"
+                  f"\"chars\":このパートの文字数}}]}}  sectionsの文字数の合計は{target}字にする。本題は各900字前後。")
+    plan = deepseek(system, plan_req, max_tokens=4000)
+    sections = plan.get("sections", [])
+    parts = []
+    for sec in sections:
+        tail = "\n\n".join(parts)[-800:]
+        req = {
+            "回のタイトル": plan.get("title"),
+            "今日の核の言い回し": plan.get("core_phrase"),
+            "全体の設計図": [{"name": x.get("name"), "role": x.get("role")} for x in sections],
+            "今書くパート": sec,
+            "直前までの本文の末尾（ここから自然につなぐ。繰り返さない）": tail or "（最初のパート）",
+            "今のレベル": lv,
+            "理解済みの概念": learned[-80:],
+        }
+        if ep["kind"] == "news":
+            req["材料記事"] = ep["news"]
+        d = deepseek(system, "台本のうち、指定のパートの本文だけを書いてください。"
+                     f"文字数は{sec.get('chars', 800)}字前後。番組名や挨拶はつかみのパート以外で繰り返さない。"
+                     "出力(json)：{\"text\":\"本文\"}\n" + json.dumps(req, ensure_ascii=False), max_tokens=4000)
+        t = d.get("text", "")
+        if isinstance(t, list):
+            t = "\n\n".join(t)
+        parts.append(t.strip())
+    script = "\n\n".join(p for p in parts if p)
+    log(f"台本: {len(script)}字（{len(sections)}パート）")
+    concepts = [c for c in plan.get("concepts", []) if isinstance(c, str)][:8]
+    return {"title": plan.get("title", ep["topic"]), "summary": plan.get("summary", ""), "script": script,
+            "concepts": concepts}
 
 
 def fact_check(ep, draft):
@@ -199,6 +272,7 @@ def fact_check(ep, draft):
     if len(fixed) < len(draft["script"]) * 0.6:
         log("WARN: 事実チェック後の台本が短すぎるため元の台本を使います")
         fixed = draft["script"]
+    log(f"事実チェック: {len(draft['script'])}字 → {len(fixed)}字")
     draft["script"] = fixed
     draft["fact_notes"] = d.get("issues", [])
     return draft
@@ -363,7 +437,9 @@ def main():
         wav.unlink()
         if ep["kind"] == "news":
             state["used_news"] = (state["used_news"] + [n["title"] for n in ep["news"]])[-300:]
-        label = {"basic": "基礎", "case": "事例", "news": "ニュース"}[ep["kind"]]
+        state.setdefault("learned", []).extend({"concept": c, "ep": stem} for c in draft.get("concepts", []))
+        state["learned"] = state["learned"][-600:]
+        label = {"basic": "本編", "case": "事例", "news": "ニュース"}[ep["kind"]]
         made.append({
             "title": f"【{label}】{draft['title']}",
             "summary": draft["summary"],
