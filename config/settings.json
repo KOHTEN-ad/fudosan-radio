@@ -1,0 +1,15 @@
+{
+  "show_title": "街を読み解く 不動産ラジオ",
+  "show_description": "デベロッパー・都市開発・建築を、初学者向けに毎日わかりやすく解説する自分用の学習ラジオ。台本はAIが作成しています。",
+  "credit": "音声：VOICEVOX:青山龍星／BGM：自作",
+  "feed_base_url": "",
+  "deepseek_model": "deepseek-v4-pro",
+  "price_in_per_m": 0.5,
+  "price_out_per_m": 2.0,
+  "daily_mix": {"basic": 3, "case": 1, "news": 1},
+  "target_chars": 6000,
+  "voice": {"speaker_id": 13, "speed": 1.12, "pitch": 0.0, "intonation": 1.1},
+  "bgm": {"intro_sec": 5, "outro_sec": 5, "intro_volume": 0.3, "under_voice_volume": 0.10},
+  "mp3_bitrate": "64k",
+  "news_queries": ["再開発 デベロッパー", "不動産 市況", "都市開発 まちづくり", "オフィス 空室率", "マンション価格"]
+}

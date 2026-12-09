@@ -1,0 +1,67 @@
+name: daily-episodes
+
+on:
+  schedule:
+    - cron: "13 20 * * *"   # 毎朝 5:13（日本時間）
+  workflow_dispatch:
+    inputs:
+      episodes:
+        description: "作る本数（空欄なら設定どおり5本）"
+        required: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-episodes
+  cancel-in-progress: false
+
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    services:
+      voicevox:
+        image: voicevox/voicevox_engine:cpu-latest
+        ports:
+          - 50021:50021
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: ffmpeg を入れる
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+
+      - name: VOICEVOX の起動を待つ
+        run: |
+          for i in $(seq 1 60); do
+            curl -sf http://127.0.0.1:50021/version && exit 0
+            sleep 5
+          done
+          echo "VOICEVOX が起動しませんでした"; exit 1
+
+      - name: エピソードを作る
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          EPISODES: ${{ github.event.inputs.episodes }}
+          FEED_BASE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
+          RELEASE_BASE_URL: https://github.com/${{ github.repository }}/releases/download
+        run: |
+          [ -z "$EPISODES" ] && unset EPISODES
+          python3 src/pipeline.py
+
+      - name: 音声を Releases に置く
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG=$(cat out/TAG)
+          ls out/*.mp3 >/dev/null 2>&1 || { echo "音声がありません"; exit 1; }
+          gh release create "$TAG" out/*.mp3 --title "$TAG" --notes "自動生成 $TAG" || gh release upload "$TAG" out/*.mp3 --clobber
+
+      - name: 台本・RSS・進み具合を保存
+        run: |
+          mkdir -p scripts
+          cp out/*.json scripts/
+          git config user.name "radio-bot"
+          git config user.email "radio-bot@users.noreply.github.com"
+          git add state.json docs/feed.xml scripts/
+          git commit -m "episodes $(cat out/TAG)" && git push
