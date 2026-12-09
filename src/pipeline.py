@@ -143,24 +143,25 @@ def plan_today(state):
     cases = load_yaml_list(CFG / "cases.md")
     mix = SETTINGS["daily_mix"]  # 例 {"basic": 3, "case": 1, "news": 1}
     n_total = int(os.environ.get("EPISODES", sum(mix.values())))
+    bi, ci = state["basic_index"], state["case_index"]
     plan = []
     for _ in range(mix.get("basic", 0)):
-        b = basics[state["basic_index"] % len(basics)]
-        state["basic_index"] += 1
-        plan.append({"kind": "basic", **b})
+        plan.append({"kind": "basic", **basics[bi % len(basics)]})
+        bi += 1
     for _ in range(mix.get("case", 0)):
-        c = cases[state["case_index"] % len(cases)]
-        state["case_index"] += 1
-        plan.append({"kind": "case", **c})
+        plan.append({"kind": "case", **cases[ci % len(cases)]})
+        ci += 1
     if mix.get("news", 0):
         news = fetch_news(state)
         if news:
             plan.append({"kind": "news", "section": "今週のニュース", "topic": "ニュース解説", "news": news})
         else:  # ニュースが取れない日は基礎を1本足す
-            b = basics[state["basic_index"] % len(basics)]
-            state["basic_index"] += 1
-            plan.append({"kind": "basic", **b})
-    return plan[:n_total]
+            plan.append({"kind": "basic", **basics[bi % len(basics)]})
+    plan = plan[:n_total]
+    # 実際に作る回の分だけ進める（試運転で本数を減らしても飛ばさない）
+    state["basic_index"] += sum(1 for p in plan if p["kind"] == "basic")
+    state["case_index"] += sum(1 for p in plan if p["kind"] == "case")
+    return plan
 
 
 # ---------------------------------------------------------------- 台本
@@ -304,7 +305,7 @@ def mix(voice_wav, bgm, out_mp3, title):
 
 # ---------------------------------------------------------------- RSS
 def build_feed(state):
-    base = os.environ.get("FEED_BASE_URL", SETTINGS.get("feed_base_url", "")).rstrip("/")
+    base = os.environ.get("FEED_BASE_URL", SETTINGS.get("feed_base_url", "")).rstrip("/").lower()
     s = SETTINGS
     items = []
     for e in reversed(state["episodes"][-300:]):
