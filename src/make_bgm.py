@@ -1,117 +1,159 @@
-"""オリジナルBGM（著作権フリー・自作）を生成する。
+"""オリジナルBGM（自作・著作権フリー）を生成する。
 
-落ち着いたローファイ風のループ：エレピ風コード＋柔らかいパッド＋控えめなベース。
-ナレーションの邪魔をしないよう、テンポは遅め・高音は控えめ。
-使い方: python src/make_bgm.py assets/bgm/loop_a.wav [seed]
+明るめのポップ調ループ：長調のコード進行、8分音符のエレピ・アルペジオ、ベル系の短いメロディ、
+軽いキック・クラップ・シェイカー。
+
+倍速再生前提：ポッドキャストアプリの2倍速は音程を保ったまま速さだけ2倍にするので、
+ふつうの速さ（約108BPM）で作った曲を、同じ方式で0.5倍に引き伸ばして保存する。
+アプリで2倍速にすると、ちょうど元のテンポで聞こえる。
+
+使い方: python src/make_bgm.py assets/bgm/loop_a.wav [seed] [tempo_factor]
+  tempo_factor 既定 0.5（1.0 にすると等倍で聞く人向け）
 差し替えたいときは assets/bgm/ に好きな mp3/wav を置けば、そちらが優先して使われる。
 """
+import subprocess
 import sys
+import tempfile
 import wave
+from pathlib import Path
 
 import numpy as np
 
 SR = 44100
 
 
-def note_freq(n):
+def nf(n):
     return 440.0 * 2 ** ((n - 69) / 12)
 
 
-def env(length, a=0.02, r=0.6):
-    t = np.arange(length) / SR
-    e = np.minimum(1.0, t / a) * np.exp(-t / r)
-    return e
+def adsr(n, a=0.005, d=0.15, s=0.3, r=0.1):
+    t = np.arange(n) / SR
+    dur = n / SR
+    e = np.where(t < a, t / a, s + (1 - s) * np.exp(-(t - a) / d))
+    rel = np.clip((dur - t) / r, 0, 1)
+    return e * rel
 
 
-def epiano(freq, dur):
+def epiano(f, dur):
     n = int(dur * SR)
     t = np.arange(n) / SR
-    tone = (np.sin(2 * np.pi * freq * t)
-            + 0.35 * np.sin(2 * np.pi * 2 * freq * t) * np.exp(-t * 3)
-            + 0.12 * np.sin(2 * np.pi * 3 * freq * t) * np.exp(-t * 5))
-    trem = 1 + 0.15 * np.sin(2 * np.pi * 4.5 * t)
-    return tone * env(n, 0.01, 1.4) * trem
+    x = (np.sin(2 * np.pi * f * t) + 0.5 * np.sin(2 * np.pi * 2 * f * t) * np.exp(-t * 6)
+         + 0.2 * np.sin(2 * np.pi * 4 * f * t) * np.exp(-t * 10))
+    return x * adsr(n, 0.004, 0.25, 0.15, 0.05)
 
 
-def pad(freqs, dur):
+def bell(f, dur):
     n = int(dur * SR)
     t = np.arange(n) / SR
-    out = np.zeros(n)
-    for f in freqs:
-        for det in (-0.6, 0.0, 0.6):
-            out += np.sin(2 * np.pi * (f + det) * t + np.random.rand() * 6)
-    a = np.minimum(1, t / 1.5) * np.minimum(1, (dur - t) / 1.5)
-    return out * a / (len(freqs) * 3)
+    mod = np.sin(2 * np.pi * f * 3.5 * t) * 2.0 * np.exp(-t * 4)
+    return np.sin(2 * np.pi * f * t + mod) * adsr(n, 0.002, 0.35, 0.0, 0.05)
 
 
-def bass(freq, dur):
+def bass(f, dur):
     n = int(dur * SR)
     t = np.arange(n) / SR
-    return np.sin(2 * np.pi * freq * t) * env(n, 0.02, 0.9)
+    x = np.sin(2 * np.pi * f * t) + 0.25 * np.sin(2 * np.pi * 2 * f * t)
+    return x * adsr(n, 0.005, 0.2, 0.6, 0.04)
 
 
-def lowpass(x, alpha=0.08):
-    y = np.zeros_like(x)
-    acc = 0.0
-    for i in range(len(x)):
-        acc += alpha * (x[i] - acc)
-        y[i] = acc
-    return y
+def kick(rng):
+    n = int(0.25 * SR)
+    t = np.arange(n) / SR
+    f = 110 * np.exp(-t * 25) + 45
+    return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 14)
 
 
-def build(seed=0):
+def clap(rng):
+    n = int(0.18 * SR)
+    t = np.arange(n) / SR
+    return rng.standard_normal(n) * np.exp(-t * 28) * 0.6
+
+
+def shaker(rng):
+    n = int(0.06 * SR)
+    t = np.arange(n) / SR
+    x = rng.standard_normal(n)
+    x = np.diff(np.concatenate([[0], x]))  # 高域寄りに
+    return x * np.exp(-t * 60) * 0.25
+
+
+def put(out, i, x, g):
+    j = min(len(out), i + len(x))
+    if i < len(out):
+        out[i:j] += g * x[: j - i]
+
+
+def build(seed=0, bpm=108):
     rng = np.random.default_rng(seed)
-    bpm = 72
     beat = 60 / bpm
-    bar = beat * 4
-    # Fmaj7 - Em7 - Dm7 - Cmaj7 系の穏やかな進行（MIDIノート）
+    e8 = beat / 2
+    # 長調の明るい進行（I–V–vi–IV と IV–V–iii–vi–ii–V–I 系）
     progs = [
-        [[53, 57, 60, 64], [52, 55, 59, 62], [50, 53, 57, 60], [48, 52, 55, 59]],
-        [[50, 53, 57, 60], [55, 59, 62, 65], [48, 52, 55, 59], [57, 60, 64, 67]],
+        [(62, [62, 66, 69, 73]), (69, [61, 64, 69, 73]), (71, [62, 66, 71, 74]), (67, [62, 67, 71, 74])],  # D A Bm G
+        [(65, [65, 69, 72, 76]), (67, [65, 67, 71, 74]), (64, [64, 67, 71, 76]), (69, [64, 69, 72, 76]),
+         (62, [62, 65, 69, 72]), (67, [62, 65, 67, 71]), (60, [60, 64, 67, 72]), (60, [60, 64, 67, 71])],  # C調
     ]
     prog = progs[seed % len(progs)]
-    loops = 4  # 4小節×4周 ≒ 53秒
-    total = int(bar * len(prog) * loops * SR) + SR * 2
+    bars = 16
+    total = int(bars * 4 * beat * SR) + SR
     out = np.zeros(total)
-    pos = 0.0
-    for _ in range(loops):
-        for chord in prog:
-            i = int(pos * SR)
-            p = pad([note_freq(n) for n in chord], bar)
-            out[i:i + len(p)] += 0.5 * p
-            b = bass(note_freq(chord[0] - 12), bar * 0.9)
-            out[i:i + len(b)] += 0.35 * b
-            # エレピ：拍ごとに和音の一部をゆったり鳴らす
+    melody_scale = sorted({n + 12 for _, ch in prog for n in ch})
+    for b in range(bars):
+        root, chord = prog[b % len(prog)]
+        i0 = int(b * 4 * beat * SR)
+        # ベース：ルートとオクターブを跳ねる
+        for k, off in enumerate([0, 0, 12, 0, 0, 12, 0, 7]):
+            put(out, i0 + int(k * e8 * SR), bass(nf(root - 24 + off), e8 * 0.9), 0.30)
+        # エレピ：8分のアルペジオ
+        pat = [0, 1, 2, 3, 2, 1, 2, 3]
+        for k, p in enumerate(pat):
+            put(out, i0 + int(k * e8 * SR), epiano(nf(chord[p]), e8 * 1.6), 0.16)
+        # ベル：ときどき短いフレーズ
+        if b % 2 == 1:
             for k in range(4):
-                if rng.random() < 0.75:
-                    sub = rng.choice(chord, size=2, replace=False)
-                    for n in sub:
-                        e = epiano(note_freq(n + 12), beat * 2)
-                        j = i + int((k * beat + rng.uniform(0, 0.03)) * SR)
-                        out[j:j + len(e)] += 0.18 * e[: max(0, min(len(e), total - j))]
-            pos += bar
-    # 軽いノイズ（レコード風）とローパスで角を取る
-    out += 0.004 * rng.standard_normal(total)
-    out = lowpass(out, 0.12)
-    out = out[: int(pos * SR)]
-    # ループのつなぎ目を自然に（端を短くクロスフェード）
-    fade = int(0.5 * SR)
+                if rng.random() < 0.7:
+                    n = rng.choice(melody_scale[-6:])
+                    put(out, i0 + int((k * 2 + 1) * e8 * SR), bell(nf(n), e8 * 2), 0.10)
+        # リズム（序盤2小節はリズム控えめで入る）
+        if b >= 2:
+            for q in range(4):
+                if q in (0, 2):
+                    put(out, i0 + int(q * beat * SR), kick(rng), 0.45)
+                if q in (1, 3):
+                    put(out, i0 + int(q * beat * SR), clap(rng), 0.12)
+            for k in range(8):
+                put(out, i0 + int(k * e8 * SR), shaker(rng), 0.5 if k % 2 else 0.3)
+    out = out[: int(bars * 4 * beat * SR)]
+    fade = int(0.3 * SR)
     out[:fade] *= np.linspace(0, 1, fade)
     out[-fade:] *= np.linspace(1, 0, fade)
     out /= np.max(np.abs(out)) + 1e-9
-    return (out * 0.8 * 32767).astype(np.int16)
+    return (out * 0.85 * 32767).astype(np.int16)
 
 
-def main():
-    path = sys.argv[1] if len(sys.argv) > 1 else "assets/bgm/loop_a.wav"
-    seed = int(sys.argv[2]) if len(sys.argv) > 2 else 0
-    data = build(seed)
-    with wave.open(path, "wb") as w:
+def write_wav(path, data):
+    with wave.open(str(path), "wb") as w:
         w.setnchannels(1)
         w.setsampwidth(2)
         w.setframerate(SR)
         w.writeframes(data.tobytes())
-    print("saved", path, len(data) / SR, "sec")
+
+
+def main():
+    path = Path(sys.argv[1] if len(sys.argv) > 1 else "assets/bgm/loop_a.wav")
+    seed = int(sys.argv[2]) if len(sys.argv) > 2 else 0
+    factor = float(sys.argv[3]) if len(sys.argv) > 3 else 0.5
+    data = build(seed)
+    if abs(factor - 1.0) < 1e-6:
+        write_wav(path, data)
+    else:
+        with tempfile.TemporaryDirectory() as td:
+            raw = Path(td) / "raw.wav"
+            write_wav(raw, data)
+            # 音程を変えずに速さだけ変える（アプリの倍速再生と同じ方式の逆）
+            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(raw),
+                            "-af", f"atempo={factor}", str(path)], check=True)
+    print("saved", path)
 
 
 if __name__ == "__main__":
