@@ -2,7 +2,12 @@ name: daily-episodes
 
 on:
   schedule:
-    - cron: "13 20 * * *"   # 毎朝 5:13（日本時間）
+    # GitHub の定期実行は混雑時に遅れたり飛ばされたりするので、保険で複数回起こす。
+    # その日の分がすでにできていれば、2回目以降は何もせず終わる。
+    - cron: "13 20 * * *"   # 5:13（日本時間）
+    - cron: "43 21 * * *"   # 6:43
+    - cron: "17 23 * * *"   # 8:17
+    - cron: "47 1 * * *"    # 10:47
   workflow_dispatch:
     inputs:
       episodes:
@@ -28,10 +33,25 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: 今日の分がもうできていないか確認
+        id: check
+        run: |
+          TAG=$(TZ=Asia/Tokyo date +%Y-%m-%d)
+          DONE=$(python3 -c "import json,sys; s=json.load(open('state.json')) if __import__('os').path.exists('state.json') else {'episodes':[]}; print(sum(1 for e in s['episodes'] if e['guid'].startswith('$TAG')))")
+          WANT=$(python3 -c "import json; print(sum(json.load(open('config/settings.json'))['daily_mix'].values()))")
+          echo "今日（$TAG）作成済み: $DONE / $WANT 本"
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$DONE" -ge "$WANT" ]; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: ffmpeg を入れる
+        if: steps.check.outputs.skip != 'true'
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
 
       - name: VOICEVOX の起動を待つ
+        if: steps.check.outputs.skip != 'true'
         run: |
           for i in $(seq 1 60); do
             curl -sf http://127.0.0.1:50021/version && exit 0
@@ -40,6 +60,7 @@ jobs:
           echo "VOICEVOX が起動しませんでした"; exit 1
 
       - name: エピソードを作る
+        if: steps.check.outputs.skip != 'true'
         env:
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
           EPISODES: ${{ github.event.inputs.episodes }}
@@ -50,6 +71,7 @@ jobs:
           python3 src/pipeline.py
 
       - name: 音声を Releases に置く
+        if: steps.check.outputs.skip != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -58,6 +80,7 @@ jobs:
           gh release create "$TAG" out/*.mp3 --title "$TAG" --notes "自動生成 $TAG" || gh release upload "$TAG" out/*.mp3 --clobber
 
       - name: 台本・RSS・進み具合を保存
+        if: steps.check.outputs.skip != 'true'
         run: |
           mkdir -p scripts
           cp out/*.json scripts/

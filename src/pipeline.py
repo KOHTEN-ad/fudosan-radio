@@ -422,10 +422,12 @@ def main():
         install_user_dict()
     rel = os.environ.get("RELEASE_BASE_URL", "").rstrip("/")
     made = []
+    # 同じ日に2回目の実行があっても、ファイル名・IDが重ならないよう続き番号にする
+    start = sum(1 for e in state["episodes"] if e["guid"].startswith(tag + "-"))
     for i, ep in enumerate(plan, 1):
         log(f"--- {i}/{len(plan)} {ep['topic']}")
         draft = fact_check(ep, write_script(ep, state))
-        stem = f"{tag}-{i}"
+        stem = f"{tag}-{start + i}"
         (OUT / f"{stem}.json").write_text(json.dumps({**draft, "plan": ep}, ensure_ascii=False, indent=1),
                                           encoding="utf-8")
         if os.environ.get("DRY_RUN_SCRIPT") == "1":
@@ -446,7 +448,7 @@ def main():
             "url": f"{rel}/{tag}/{stem}.mp3",
             "bytes": mp3.stat().st_size,
             "guid": stem,
-            "pubdate": email.utils.format_datetime(today + dt.timedelta(minutes=i)),
+            "pubdate": email.utils.format_datetime(today + dt.timedelta(minutes=start + i)),
             "duration": total,
         })
     state["episodes"] += made
