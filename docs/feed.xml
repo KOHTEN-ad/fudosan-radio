@@ -2,13 +2,63 @@
 <rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd">
 <channel>
   <title>街を読み解く 不動産ラジオ</title>
-  <link>https://KOHTEN-ad.github.io/fudosan-radio/</link>
+  <link>https://kohten-ad.github.io/fudosan-radio/</link>
   <language>ja</language>
   <description>デベロッパー・都市開発・建築を、初学者向けに毎日わかりやすく解説する自分用の学習ラジオ。台本はAIが作成しています。 音声：VOICEVOX:青山龍星／BGM：自作</description>
   <itunes:author>街を読み解く 不動産ラジオ</itunes:author>
-  <itunes:image href="https://KOHTEN-ad.github.io/fudosan-radio/cover.png"/>
+  <itunes:image href="https://kohten-ad.github.io/fudosan-radio/cover.png"/>
   <itunes:explicit>false</itunes:explicit>
   <itunes:block>Yes</itunes:block>
+  <item>
+    <title>【ニュース】高架下にデータセンター？鉄道会社の本気</title>
+    <description>JR東日本が高架下にデータセンターを造る構想。なぜ鉄道会社が不動産で稼ぐのか。ROE10%を目指す背景と、土地の含み益を活かす戦略を解説します。
+
+音声：VOICEVOX:青山龍星／BGM：自作</description>
+    <enclosure url="https://github.com/KOHTEN-ad/fudosan-radio/releases/download/2026-12-10/2026-12-10-6.mp3" length="4797054" type="audio/mpeg"/>
+    <guid isPermaLink="false">2026-12-10-6</guid>
+    <pubDate>Thu, 10 Dec 2026 07:37:03 +0900</pubDate>
+    <itunes:duration>599</itunes:duration>
+  </item>
+  <item>
+    <title>【事例】丸の内はどうやって「街」になった？</title>
+    <description>東京・丸の内。かつては平日昼だけのオフィス街でした。三菱地所は20年かけて、そこを「人が集まる街」に変えました。なぜオフィスビルを建て替えるだけでなく、広場や商業施設を足したのか。再開発の裏にある賃貸経営の論理を、数字と実例で読み解きます。
+
+音声：VOICEVOX:青山龍星／BGM：自作</description>
+    <enclosure url="https://github.com/KOHTEN-ad/fudosan-radio/releases/download/2026-12-10/2026-12-10-5.mp3" length="5491071" type="audio/mpeg"/>
+    <guid isPermaLink="false">2026-12-10-5</guid>
+    <pubDate>Thu, 10 Dec 2026 07:36:03 +0900</pubDate>
+    <itunes:duration>686</itunes:duration>
+  </item>
+  <item>
+    <title>【本編】建てて売る型はなぜ金利に弱い？</title>
+    <description>デベロッパーの開発ビジネスは、土地を仕入れて建てて売る「回転型」。景気が良い時は大きく稼げる一方、金利上昇や在庫滞留で一気に利益が吹き飛ぶ構造があります。今回はそのカラクリを、モデル計算と実例で解説します。
+
+音声：VOICEVOX:青山龍星／BGM：自作</description>
+    <enclosure url="https://github.com/KOHTEN-ad/fudosan-radio/releases/download/2026-12-10/2026-12-10-4.mp3" length="4841350" type="audio/mpeg"/>
+    <guid isPermaLink="false">2026-12-10-4</guid>
+    <pubDate>Thu, 10 Dec 2026 07:35:03 +0900</pubDate>
+    <itunes:duration>605</itunes:duration>
+  </item>
+  <item>
+    <title>【本編】三井と三菱、同じデベなのに利益の中身が違う訳</title>
+    <description>同じ総合デベロッパーでも、三井不動産は賃貸と開発のバランス型、三菱地所は丸の内の賃貸が屋台骨。今回の業績を比べると、利益の出どころと安定性がまるで違います。その理由をモデル計算と実例で、業界の一歩先の見方に踏み込んで解説します。
+
+音声：VOICEVOX:青山龍星／BGM：自作</description>
+    <enclosure url="https://github.com/KOHTEN-ad/fudosan-radio/releases/download/2026-12-10/2026-12-10-3.mp3" length="5304254" type="audio/mpeg"/>
+    <guid isPermaLink="false">2026-12-10-3</guid>
+    <pubDate>Thu, 10 Dec 2026 07:34:03 +0900</pubDate>
+    <itunes:duration>662</itunes:duration>
+  </item>
+  <item>
+    <title>【本編】なぜ大手デベは「持ち続ける」のか？</title>
+    <description>大手デベロッパーが賃貸事業に力を入れるのは、安定した家賃収入だけでなく、保有する不動産の含み益という見えない資産を手に入れるためです。今回は、開発と賃貸の稼ぎ方の違いを踏まえ、彼らが「建てて売る」から「建てて持ち続ける」へと軸足を移す仕組みを、モデル計算と実例で解説します。
+
+音声：VOICEVOX:青山龍星／BGM：自作</description>
+    <enclosure url="https://github.com/KOHTEN-ad/fudosan-radio/releases/download/2026-12-10/2026-12-10-2.mp3" length="5550839" type="audio/mpeg"/>
+    <guid isPermaLink="false">2026-12-10-2</guid>
+    <pubDate>Thu, 10 Dec 2026 07:33:03 +0900</pubDate>
+    <itunes:duration>693</itunes:duration>
+  </item>
   <item>
     <title>【基礎】不動産屋さん、実は何してる？4つの仕事を1本で解説</title>
     <description>「不動産＝家を売る人」と思っていませんか？実は開発・賃貸・売買仲介・管理の4つの仕事があります。それぞれ何をして、どう儲けているのか。デベロッパー志望の学生にも役立つ視点で、街を読み解く不動産ラジオが基礎から解説します。
