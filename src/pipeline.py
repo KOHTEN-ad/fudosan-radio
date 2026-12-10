@@ -17,6 +17,7 @@ mp3 本体は GitHub Releases に置く（リポジトリ容量を食わない�
   RELEASE_BASE_URL  例 https://github.com/<user>/<repo>/releases/download
   EPISODES          生成本数（既定は config/settings.json）
   DRY_RUN_SCRIPT    台本だけ作って音声化しない（"1"）
+  TARGET_DATE       何日分として作るか YYYY-MM-DD（既定は今日）
 """
 import datetime as dt
 import email.utils
@@ -415,7 +416,7 @@ def main():
     OUT.mkdir(exist_ok=True)
     state = load_state()
     today = dt.datetime.now(JST)
-    tag = today.strftime("%Y-%m-%d")
+    tag = os.environ.get("TARGET_DATE") or today.strftime("%Y-%m-%d")  # 前倒し作成用（配信時刻は今のまま）
     plan = plan_today(state)
     log("今日の計画:", [(p["kind"], p["topic"]) for p in plan])
     if os.environ.get("DRY_RUN_SCRIPT") != "1":
