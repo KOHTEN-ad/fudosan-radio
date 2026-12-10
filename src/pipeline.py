@@ -99,8 +99,6 @@ def load_yaml_list(path):
     items, section = [], ""
     for line in path.read_text(encoding="utf-8").splitlines():
         s = line.strip()
-        if s.startswith("#") or not s:
-            continue
         if s.startswith("## "):
             section = s[3:]
         elif s.startswith("- "):
@@ -170,7 +168,38 @@ def extend_curriculum(state, basics):
     log(f"応用テーマを{len(new)}本追加:", sec)
 
 
-def plan_today(state):
+QUEUE = ROOT / "queue"
+
+
+def load_queue():
+    """Claude などが書き溜めた台本（queue/*.json）。ファイル名順＝書いた順。"""
+    return [(f, json.loads(f.read_text(encoding="utf-8"))) for f in sorted(QUEUE.glob("*.json"))]
+
+
+def take_from_queue(slots, now):
+    """今日の枠 slots のうち在庫で埋まる分を返す。(使う在庫, まだ埋まらない枠)"""
+    queue = load_queue()
+    max_age = dt.timedelta(days=SETTINGS.get("queued_news_max_age_days", 2))
+    for f, d in list(queue):  # 古くなったニュースは捨てる
+        if d["kind"] == "news" and now - dt.datetime.fromisoformat(d["created"]) > max_age:
+            log("古いニュース在庫を捨てます:", f.name)
+            f.unlink()
+            queue.remove((f, d))
+    taken, rest = [], []
+    for kind in slots:
+        hit = next((x for x in queue if x[1]["kind"] == kind), None)
+        # 設定次第で、ニュースの在庫がない日は本編の在庫で代える（DeepSeek を使わない）
+        if not hit and kind == "news" and SETTINGS.get("news_slot_from_stock"):
+            hit = next((x for x in queue if x[1]["kind"] == "basic"), None)
+        if hit:
+            queue.remove(hit)
+            taken.append(hit)
+        else:
+            rest.append(kind)
+    return taken, rest
+
+
+def plan_today(state, mix):
     basics = load_yaml_list(CFG / "curriculum.md")
     if state["basic_index"] + 3 >= len(basics) + len(state.get("extra_topics", [])):
         try:
@@ -179,8 +208,6 @@ def plan_today(state):
             log("応用テーマの追加に失敗（本編を最初から回します）:", e)
     basics = basics + state.get("extra_topics", [])
     cases = load_yaml_list(CFG / "cases.md")
-    mix = SETTINGS["daily_mix"]  # 例 {"basic": 3, "case": 1, "news": 1}
-    n_total = int(os.environ.get("EPISODES", sum(mix.values())))
     bi, ci = state["basic_index"], state["case_index"]
     plan = []
     for _ in range(mix.get("basic", 0)):
@@ -195,7 +222,6 @@ def plan_today(state):
             plan.append({"kind": "news", "section": "今週のニュース", "topic": "ニュース解説", "news": news})
         else:  # ニュースが取れない日は基礎を1本足す
             plan.append({"kind": "basic", **basics[bi % len(basics)]})
-    plan = plan[:n_total]
     # 実際に作る回の分だけ進める（試運転で本数を減らしても飛ばさない）
     state["basic_index"] += sum(1 for p in plan if p["kind"] == "basic")
     state["case_index"] += sum(1 for p in plan if p["kind"] == "case")
@@ -417,8 +443,20 @@ def main():
     state = load_state()
     today = dt.datetime.now(JST)
     tag = os.environ.get("TARGET_DATE") or today.strftime("%Y-%m-%d")  # 前倒し作成用（配信時刻は今のまま）
-    plan = plan_today(state)
-    log("今日の計画:", [(p["kind"], p["topic"]) for p in plan])
+    mix_conf = SETTINGS["daily_mix"]  # 例 {"basic": 3, "case": 1, "news": 1}
+    slots = [k for k in ("basic", "case", "news") for _ in range(mix_conf.get(k, 0))]
+    slots = slots[:int(os.environ.get("EPISODES", len(slots)))]
+    taken, rest = take_from_queue(slots, today)
+    plan = []
+    for f, d in taken:
+        plan.append({"kind": d["kind"], "section": d.get("section", ""), "topic": d["topic"],
+                     "news": [{"title": t} for t in d.get("used_news", [])], "queued": (f, d)})
+        key = {"basic": "basic_index", "case": "case_index"}.get(d["kind"])
+        if key:
+            state[key] += 1
+    if rest:
+        plan += plan_today(state, {k: rest.count(k) for k in set(rest)})
+    log("今日の計画:", [(p["kind"], p["topic"], "在庫" if "queued" in p else "DeepSeek") for p in plan])
     if os.environ.get("DRY_RUN_SCRIPT") != "1":
         install_user_dict()
     rel = os.environ.get("RELEASE_BASE_URL", "").rstrip("/")
@@ -427,7 +465,12 @@ def main():
     start = sum(1 for e in state["episodes"] if e["guid"].startswith(tag + "-"))
     for i, ep in enumerate(plan, 1):
         log(f"--- {i}/{len(plan)} {ep['topic']}")
-        draft = fact_check(ep, write_script(ep, state))
+        queued = ep.pop("queued", None)
+        if queued:  # 書き手が事実確認まで済ませた台本はそのまま使う
+            draft = {k: queued[1].get(k, "") for k in ("title", "summary", "script")}
+            draft["concepts"] = queued[1].get("concepts", [])
+        else:
+            draft = fact_check(ep, write_script(ep, state))
         stem = f"{tag}-{start + i}"
         (OUT / f"{stem}.json").write_text(json.dumps({**draft, "plan": ep}, ensure_ascii=False, indent=1),
                                           encoding="utf-8")
@@ -438,6 +481,8 @@ def main():
         mp3 = OUT / f"{stem}.mp3"
         total = mix(wav, pick_bgm(stem), mp3, draft["title"])
         wav.unlink()
+        if queued:
+            queued[0].unlink()
         if ep["kind"] == "news":
             state["used_news"] = (state["used_news"] + [n["title"] for n in ep["news"]])[-300:]
         state.setdefault("learned", []).extend({"concept": c, "ep": stem} for c in draft.get("concepts", []))
