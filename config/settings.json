@@ -13,7 +13,7 @@
   },
   "target_chars": 4200,
   "news_slot_from_stock": false,
-  "queued_news_max_age_days": 2,
+  "queued_news_max_age_days": 4,
   "voice": {
     "speaker_id": 13,
     "speed": 1.0,
