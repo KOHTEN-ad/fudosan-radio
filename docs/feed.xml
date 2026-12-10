@@ -10,6 +10,56 @@
   <itunes:explicit>false</itunes:explicit>
   <itunes:block>Yes</itunes:block>
   <item>
+    <title>【ニュース】マンション平均価格の下落は値下がり？</title>
+    <description>首都圏の新築マンション平均価格は2026年10月に9308万円となり、3か月続けて前の年を下回りました。相場が下がり始めたのでしょうか。発売戸数、契約率、在庫の数字から、平均の中身を読み解きます。
+
+音声：VOICEVOX:青山龍星／BGM：自作</description>
+    <enclosure url="https://github.com/KOHTEN-ad/fudosan-radio/releases/download/2026-12-13/2026-12-13-5.mp3" length="4643243" type="audio/mpeg"/>
+    <guid isPermaLink="false">2026-12-13-5</guid>
+    <pubDate>Thu, 10 Dec 2026 17:55:11 +0900</pubDate>
+    <itunes:duration>580</itunes:duration>
+  </item>
+  <item>
+    <title>【事例】線路の上の街、誰が払った？</title>
+    <description>ニューヨークのハドソンヤードは、動いている鉄道の車両基地に人工の地面をかぶせて生まれた街です。地下鉄の延伸を将来の税収で返す仕組み、利払いを市がかぶった誤算、残る西側の計画から、公共と民間の分担を考えます。
+
+音声：VOICEVOX:青山龍星／BGM：自作</description>
+    <enclosure url="https://github.com/KOHTEN-ad/fudosan-radio/releases/download/2026-12-13/2026-12-13-4.mp3" length="4975929" type="audio/mpeg"/>
+    <guid isPermaLink="false">2026-12-13-4</guid>
+    <pubDate>Thu, 10 Dec 2026 17:54:11 +0900</pubDate>
+    <itunes:duration>621</itunes:duration>
+  </item>
+  <item>
+    <title>【本編】円安で東京はセール品なのか</title>
+    <description>1ドル100円台から160円台へ。ドルを持つ投資家から見ると東京のビルは割安に映ります。ただし本当の理由は値札の安さだけではありません。為替ヘッジで得られる上乗せと借入金利の差から、海外マネーの損得勘定を読み解きます。
+
+音声：VOICEVOX:青山龍星／BGM：自作</description>
+    <enclosure url="https://github.com/KOHTEN-ad/fudosan-radio/releases/download/2026-12-13/2026-12-13-3.mp3" length="4897143" type="audio/mpeg"/>
+    <guid isPermaLink="false">2026-12-13-3</guid>
+    <pubDate>Thu, 10 Dec 2026 17:53:11 +0900</pubDate>
+    <itunes:duration>612</itunes:duration>
+  </item>
+  <item>
+    <title>【本編】空室率5%はなぜ分かれ目なのか</title>
+    <description>オフィスの空室率は5%を境に賃料の向きが変わると言われます。なぜゼロではなく5%なのか。引っ越しの余白、貸し手と借り手の力関係、フリーレント、そして賃料が遅れて動く契約の仕組みから、市況ニュースの読み方を解説します。
+
+音声：VOICEVOX:青山龍星／BGM：自作</description>
+    <enclosure url="https://github.com/KOHTEN-ad/fudosan-radio/releases/download/2026-12-13/2026-12-13-2.mp3" length="4867263" type="audio/mpeg"/>
+    <guid isPermaLink="false">2026-12-13-2</guid>
+    <pubDate>Thu, 10 Dec 2026 17:52:11 +0900</pubDate>
+    <itunes:duration>608</itunes:duration>
+  </item>
+  <item>
+    <title>【本編】建築費が上がると何が下がる？</title>
+    <description>マンション価格は原価の積み上げではなく、売れる値段から逆算されています。土地の値段が引き算の答えになる残余法を使うと、価格が1割上がると土地代が約3割上がる理由や、建築費高騰で新築が出なくなる仕組みが見えてきます。
+
+音声：VOICEVOX:青山龍星／BGM：自作</description>
+    <enclosure url="https://github.com/KOHTEN-ad/fudosan-radio/releases/download/2026-12-13/2026-12-13-1.mp3" length="4911147" type="audio/mpeg"/>
+    <guid isPermaLink="false">2026-12-13-1</guid>
+    <pubDate>Thu, 10 Dec 2026 17:51:11 +0900</pubDate>
+    <itunes:duration>613</itunes:duration>
+  </item>
+  <item>
     <title>【ニュース】利上げはいつ家賃や返済に届く？</title>
     <description>日銀は12月の会合で政策金利を1.5パーセントへ引き上げる公算が大きいと報じられています。市場がほぼ織り込んだ利上げは、住宅ローン、開発の借入、不動産の値段にいつ届くのか。時間差という視点で解説します。
 
