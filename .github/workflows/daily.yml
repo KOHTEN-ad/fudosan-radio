@@ -14,7 +14,7 @@ on:
         description: "作る本数（空欄なら設定どおり5本）"
         required: false
       date:
-        description: "何日分として作るか YYYY-MM-DD（空欄なら今日。先の日付を入れると前倒しで作り、その日の定期実行はスキップされる）"
+        description: "何日分として作るか YYYY-MM-DD（空欄なら、まだ配信していない次の日付）"
         required: false
 
 permissions:
@@ -35,22 +35,15 @@ jobs:
           - 50021:50021
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}  # 順番待ちの後でも最新の進み具合を読む
 
-      - name: 今日の分がもうできていないか確認
+      - name: 何日分を作るか決める
         id: check
         env:
           TARGET_DATE: ${{ github.event.inputs.date }}
-        run: |
-          TAG=${TARGET_DATE:-$(TZ=Asia/Tokyo date +%Y-%m-%d)}
-          echo "$TAG" | grep -qE '^[0-9]{4}-[0-9]{2}-[0-9]{2}$' || { echo "日付は YYYY-MM-DD で指定してください"; exit 1; }
-          DONE=$(python3 -c "import json,sys; s=json.load(open('state.json')) if __import__('os').path.exists('state.json') else {'episodes':[]}; print(sum(1 for e in s['episodes'] if e['guid'].startswith('$TAG')))")
-          WANT=$(python3 -c "import json; print(sum(json.load(open('config/settings.json'))['daily_mix'].values()))")
-          echo "今日（$TAG）作成済み: $DONE / $WANT 本"
-          if [ "${{ github.event_name }}" = "schedule" ] && [ "$DONE" -ge "$WANT" ]; then
-            echo "skip=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "skip=false" >> "$GITHUB_OUTPUT"
-          fi
+          EVENT_NAME: ${{ github.event_name }}
+        run: python3 src/next_date.py >> "$GITHUB_OUTPUT"
 
       - name: ffmpeg を入れる
         if: steps.check.outputs.skip != 'true'
@@ -70,7 +63,8 @@ jobs:
         env:
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
           EPISODES: ${{ github.event.inputs.episodes }}
-          TARGET_DATE: ${{ github.event.inputs.date }}
+          TARGET_DATE: ${{ steps.check.outputs.tag }}
+          AUTO_RUN: ${{ github.event_name == 'schedule' && '1' || '' }}
           FEED_BASE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
           RELEASE_BASE_URL: https://github.com/${{ github.repository }}/releases/download
         run: |

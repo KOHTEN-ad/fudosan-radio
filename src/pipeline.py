@@ -498,6 +498,8 @@ def main():
             "duration": total,
         })
     state["episodes"] += made
+    if made and os.environ.get("AUTO_RUN") == "1":
+        state["last_auto_run"] = today.strftime("%Y-%m-%d")  # 定期実行は1日1回まで
     STATE.write_text(json.dumps(state, ensure_ascii=False, indent=1), encoding="utf-8")
     if made:
         build_feed(state)
