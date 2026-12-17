@@ -10,6 +10,56 @@
   <itunes:explicit>false</itunes:explicit>
   <itunes:block>Yes</itunes:block>
   <item>
+    <title>【ニュース】金利が上がると、不動産の「誰」が困るのか？</title>
+    <description>都心マンション価格の下落、中古仲介の内定取り消し、開業3カ月の再開発ビル。同じ金利上昇でも、痛みは業種でまるで違います。金利が伝わる経路を3つに分け、価格とキャッシュフローのどちらが先に曲がるのかを数字のモデルで読み解きます。
+
+音声：VOICEVOX:青山龍星／BGM：自作</description>
+    <enclosure url="https://github.com/KOHTEN-ad/fudosan-radio/releases/download/2026-12-21/2026-12-21-5.mp3" length="4953375" type="audio/mpeg"/>
+    <guid isPermaLink="false">2026-12-21-5</guid>
+    <pubDate>Fri, 18 Dec 2026 08:40:46 +0900</pubDate>
+    <itunes:duration>619</itunes:duration>
+  </item>
+  <item>
+    <title>【事例】15分の街、主役は自転車じゃなかった</title>
+    <description>家から15分で何でもそろう街を目指すパリ。車を6割減らした陰で、市は別のものを買い集めていました。1階のパン屋を守る不動産戦略と、投票率4パーセントの住民投票、そして東京との意外な共通点を読み解きます。
+
+音声：VOICEVOX:青山龍星／BGM：自作</description>
+    <enclosure url="https://github.com/KOHTEN-ad/fudosan-radio/releases/download/2026-12-21/2026-12-21-4.mp3" length="4804993" type="audio/mpeg"/>
+    <guid isPermaLink="false">2026-12-21-4</guid>
+    <pubDate>Fri, 18 Dec 2026 08:39:46 +0900</pubDate>
+    <itunes:duration>600</itunes:duration>
+  </item>
+  <item>
+    <title>【本編】おしゃれになった街から、誰が消えた？</title>
+    <description>倉庫街がカフェの街になり、家賃が上がる。ジェントリフィケーションで追い出されるのは誰なのか。海外の研究が示した意外な結果と、日本では住民より先に店が消える理由を、家賃のすき間の計算で解説します。
+
+音声：VOICEVOX:青山龍星／BGM：自作</description>
+    <enclosure url="https://github.com/KOHTEN-ad/fudosan-radio/releases/download/2026-12-21/2026-12-21-3.mp3" length="4578250" type="audio/mpeg"/>
+    <guid isPermaLink="false">2026-12-21-3</guid>
+    <pubDate>Fri, 18 Dec 2026 08:38:46 +0900</pubDate>
+    <itunes:duration>572</itunes:duration>
+  </item>
+  <item>
+    <title>【本編】駅の値段は、何で決まる？</title>
+    <description>駅と街を一体で開発するTOD。乗降客数が多い駅ほど価値が高い、と思いがちですが、実は「寄り道の数」のほうが効きます。駅ナカの計算、虎ノ門と高輪の事例、そして武蔵小杉が教える詰め込みすぎの落とし穴を解説します。
+
+音声：VOICEVOX:青山龍星／BGM：自作</description>
+    <enclosure url="https://github.com/KOHTEN-ad/fudosan-radio/releases/download/2026-12-21/2026-12-21-2.mp3" length="4853465" type="audio/mpeg"/>
+    <guid isPermaLink="false">2026-12-21-2</guid>
+    <pubDate>Fri, 18 Dec 2026 08:37:46 +0900</pubDate>
+    <itunes:duration>606</itunes:duration>
+  </item>
+  <item>
+    <title>【本編】駅前のイルミネーション、誰が払ってる？</title>
+    <description>冬の街を彩るイルミネーション。みんなが得をするのに、なぜかお金を出す人は現れません。「ただ乗り」の問題を大地主とBIDという2つの解決法で乗り越える、エリアマネジメントの財源のカラクリを解説します。
+
+音声：VOICEVOX:青山龍星／BGM：自作</description>
+    <enclosure url="https://github.com/KOHTEN-ad/fudosan-radio/releases/download/2026-12-21/2026-12-21-1.mp3" length="4879392" type="audio/mpeg"/>
+    <guid isPermaLink="false">2026-12-21-1</guid>
+    <pubDate>Fri, 18 Dec 2026 08:36:46 +0900</pubDate>
+    <itunes:duration>609</itunes:duration>
+  </item>
+  <item>
     <title>【ニュース】内定取り消しは不動産の「何」の表れ？</title>
     <description>中古住宅仲介のツクルバが内定33人に解消を申し入れる方針と報じられました。希望退職120人と合わせ、不動産市況の停滞が雇用にまで及んでいます。今回はこのニュースを入口に、仲介ビジネスの収益構造と金利上昇の影響を既習概念で読み解き、若年層の住宅購入や中古市場の先行指標としての意味を考えます。
 
