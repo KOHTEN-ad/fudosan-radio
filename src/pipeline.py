@@ -11,7 +11,7 @@ mp3 本体は GitHub Releases に置く（リポジトリ容量を食わない�
 
 環境変数
   DEEPSEEK_API_KEY  必須
-  DEEPSEEK_MODEL    既定 deepseek-v4-pro
+  DEEPSEEK_MODEL    既定 deepseek-flash
   VOICEVOX_URL      既定 http://127.0.0.1:50021
   FEED_BASE_URL     例 https://<user>.github.io/<repo>
   RELEASE_BASE_URL  例 https://github.com/<user>/<repo>/releases/download
@@ -43,7 +43,7 @@ JST = dt.timezone(dt.timedelta(hours=9))
 
 SETTINGS = json.loads((CFG / "settings.json").read_text(encoding="utf-8"))
 DS_URL = "https://api.deepseek.com/chat/completions"
-DS_MODEL = os.environ.get("DEEPSEEK_MODEL", SETTINGS.get("deepseek_model", "deepseek-v4-pro"))
+DS_MODEL = os.environ.get("DEEPSEEK_MODEL", SETTINGS.get("deepseek_model", "deepseek-flash"))
 VV = os.environ.get("VOICEVOX_URL", "http://127.0.0.1:50021")
 
 
