@@ -1,93 +1,35 @@
 name: daily-episodes
 
 on:
-  schedule:
-    # GitHub の定期実行は混雑時に遅れたり飛ばされたりするので、保険で複数回起こす。
-    # その日の分がすでにできていれば、2回目以降は何もせず終わる。
-    - cron: "13 20 * * *"   # 5:13（日本時間）
-    - cron: "43 21 * * *"   # 6:43
-    - cron: "17 23 * * *"   # 8:17
-    - cron: "47 1 * * *"    # 10:47
   workflow_dispatch:
-    inputs:
-      episodes:
-        description: "作る本数（空欄なら設定どおり5本）"
-        required: false
-      date:
-        description: "何日分として作るか YYYY-MM-DD（空欄なら、まだ配信していない次の日付）"
-        required: false
 
 permissions:
-  contents: write
-
-concurrency:
-  group: daily-episodes
-  cancel-in-progress: false
+  contents: read
 
 jobs:
-  make:
+  try-script:
     runs-on: ubuntu-latest
-    timeout-minutes: 300
-    services:
-      voicevox:
-        image: voicevox/voicevox_engine:cpu-latest
-        ports:
-          - 50021:50021
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.ref_name }}  # 順番待ちの後でも最新の進み具合を読む
-
-      - name: 何日分を作るか決める
-        id: check
-        env:
-          TARGET_DATE: ${{ github.event.inputs.date }}
-          EVENT_NAME: ${{ github.event_name }}
-        run: python3 src/next_date.py >> "$GITHUB_OUTPUT"
-
-      - name: ffmpeg を入れる
-        if: steps.check.outputs.skip != 'true'
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
-
-      - name: VOICEVOX の起動を待つ
-        if: steps.check.outputs.skip != 'true'
-        run: |
-          for i in $(seq 1 60); do
-            curl -sf http://127.0.0.1:50021/version && exit 0
-            sleep 5
-          done
-          echo "VOICEVOX が起動しませんでした"; exit 1
-
-      - name: エピソードを作る
-        if: steps.check.outputs.skip != 'true'
+          ref: ${{ github.ref_name }}
+      - name: ニュース回の台本を1本だけ試しに作る（配信も保存もしない）
         env:
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
-          EPISODES: ${{ github.event.inputs.episodes }}
-          TARGET_DATE: ${{ steps.check.outputs.tag }}
-          AUTO_RUN: ${{ github.event_name == 'schedule' && '1' || '' }}
-          FEED_BASE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
-          RELEASE_BASE_URL: https://github.com/${{ github.repository }}/releases/download
+          DRY_RUN_SCRIPT: "1"
         run: |
-          [ -z "$EPISODES" ] && unset EPISODES
+          rm -f queue/*.json
+          python3 - <<'PY'
+          import json, pathlib
+          p = pathlib.Path('config/settings.json')
+          s = json.loads(p.read_text(encoding='utf-8'))
+          s['daily_mix'] = {'news': 1}
+          p.write_text(json.dumps(s, ensure_ascii=False), encoding='utf-8')
+          PY
           python3 src/pipeline.py
-
-      - name: 音声を Releases に置く
-        if: steps.check.outputs.skip != 'true'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          TAG=$(cat out/TAG)
-          ls out/*.mp3 >/dev/null 2>&1 || { echo "音声がありません"; exit 1; }
-          gh release create "$TAG" out/*.mp3 --title "$TAG" --notes "自動生成 $TAG" || gh release upload "$TAG" out/*.mp3 --clobber
-
-      - name: 台本・RSS・進み具合を保存
-        if: steps.check.outputs.skip != 'true'
-        run: |
-          mkdir -p scripts
-          cp out/*.json scripts/
-          git config user.name "radio-bot"
-          git config user.email "radio-bot@users.noreply.github.com"
-          git add state.json docs/feed.xml scripts/
-          git add -A queue
-          git commit -m "episodes $(cat out/TAG)"
-          git pull --rebase && git push
+      - uses: actions/upload-artifact@v4
+        with:
+          name: trial
+          path: out/*.json
+          retention-days: 1

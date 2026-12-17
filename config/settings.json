@@ -3,9 +3,9 @@
   "show_description": "デベロッパー・都市開発・建築を、初学者向けに毎日わかりやすく解説する自分用の学習ラジオ。台本はAIが作成しています。",
   "credit": "音声：VOICEVOX:青山龍星／BGM：自作",
   "feed_base_url": "",
-  "deepseek_model": "deepseek-v4-pro",
-  "price_in_per_m": 1.32,
-  "price_out_per_m": 3.96,
+  "deepseek_model": "deepseek-flash",
+  "price_in_per_m": 0.3,
+  "price_out_per_m": 1.2,
   "daily_mix": {
     "basic": 3,
     "case": 1,
@@ -34,5 +34,5 @@
     "オフィス 空室率",
     "マンション価格"
   ],
-  "_price_note": "deepseek-v4-pro の通常時単価（USD/100万トークン）。日本時間の朝5時は割引時間帯で実際はほぼ半額"
+  "_price_note": "deepseek-flash の通常時単価（USD/100万トークン）。日本時間の朝5時は割引時間帯で実際はほぼ半額"
 }
