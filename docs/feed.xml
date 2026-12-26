@@ -10,6 +10,56 @@
   <itunes:explicit>false</itunes:explicit>
   <itunes:block>Yes</itunes:block>
   <item>
+    <title>【ニュース】AIが街を変える？データセンターの光と影</title>
+    <description>AIブームがデータセンター投資を加速させる一方、電力の安定供給と脱炭素というジレンマに直面している。巨額投資の裏側で、建設費高騰や金利上昇が開発の採算をどう変えるのか。不動産開発の視点から、AI需要が街に与える影響とリスクを読み解く。
+
+音声：VOICEVOX:青山龍星／BGM：自作</description>
+    <enclosure url="https://github.com/KOHTEN-ad/fudosan-radio/releases/download/2026-12-29/2026-12-29-5.mp3" length="4280250" type="audio/mpeg"/>
+    <guid isPermaLink="false">2026-12-29-5</guid>
+    <pubDate>Sat, 26 Dec 2026 09:00:06 +0900</pubDate>
+    <itunes:duration>534</itunes:duration>
+  </item>
+  <item>
+    <title>【事例】車を消した交差点で、何が起きた？</title>
+    <description>バルセロナのスーパーブロックは、道路から車を追い出して広場に変える計画です。土地を1円も買わずに公園をつくる魔法は、なぜ裁判所から「元に戻せ」と命じられたのか。ペンキと石の違いから、街の変え方を考えます。
+
+音声：VOICEVOX:青山龍星／BGM：自作</description>
+    <enclosure url="https://github.com/KOHTEN-ad/fudosan-radio/releases/download/2026-12-29/2026-12-29-4.mp3" length="5444885" type="audio/mpeg"/>
+    <guid isPermaLink="false">2026-12-29-4</guid>
+    <pubDate>Sat, 26 Dec 2026 08:59:06 +0900</pubDate>
+    <itunes:duration>680</itunes:duration>
+  </item>
+  <item>
+    <title>【本編】日本の家は、なぜ20年で0円になる？</title>
+    <description>アメリカでは家は直せば値上がりするのに、日本の木造住宅は20年ほどで価値がほぼゼロ。犯人は建物の劣化ではなく、22年という税金の数字と、みんなの思い込みでした。500兆円が消えた謎を、ゲーム理論で読み解きます。
+
+音声：VOICEVOX:青山龍星／BGM：自作</description>
+    <enclosure url="https://github.com/KOHTEN-ad/fudosan-radio/releases/download/2026-12-29/2026-12-29-3.mp3" length="5379687" type="audio/mpeg"/>
+    <guid isPermaLink="false">2026-12-29-3</guid>
+    <pubDate>Sat, 26 Dec 2026 08:58:06 +0900</pubDate>
+    <itunes:duration>672</itunes:duration>
+  </item>
+  <item>
+    <title>【本編】神戸は、なぜタワマンを拒むのか？</title>
+    <description>人口が減っているのに、神戸市は都心のタワーマンションを事実上禁止しました。さらに2026年11月には、人が住んでいない部屋に課税する条例案も。都心に家を建てるほど街が弱くなるという逆説を、計算で検証します。
+
+音声：VOICEVOX:青山龍星／BGM：自作</description>
+    <enclosure url="https://github.com/KOHTEN-ad/fudosan-radio/releases/download/2026-12-29/2026-12-29-2.mp3" length="5523461" type="audio/mpeg"/>
+    <guid isPermaLink="false">2026-12-29-2</guid>
+    <pubDate>Sat, 26 Dec 2026 08:57:06 +0900</pubDate>
+    <itunes:duration>690</itunes:duration>
+  </item>
+  <item>
+    <title>【本編】東京の真ん中に、なぜ畑が残る？</title>
+    <description>1平米何十万円もする住宅街に、なぜキャベツ畑があるのか。税金を数百分の1にする生産緑地という約束と、地価が暴落すると騒がれた「2022年問題」が空振りに終わった意外な理由を、相続税の仕組みから解き明かします。
+
+音声：VOICEVOX:青山龍星／BGM：自作</description>
+    <enclosure url="https://github.com/KOHTEN-ad/fudosan-radio/releases/download/2026-12-29/2026-12-29-1.mp3" length="5839854" type="audio/mpeg"/>
+    <guid isPermaLink="false">2026-12-29-1</guid>
+    <pubDate>Sat, 26 Dec 2026 08:56:06 +0900</pubDate>
+    <itunes:duration>729</itunes:duration>
+  </item>
+  <item>
     <title>【ニュース】ゼネコンの選別受注は、街を止めるのか？</title>
     <description>建築費高騰でゼネコンが工事を選ぶ時代。デベロッパーの開発意欲が冷えると、再開発はどこで止まるのか。逆ざやの計算と、解体の遅れから見える街の変化を読み解きます。
 
