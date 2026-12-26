@@ -10,6 +10,56 @@
   <itunes:explicit>false</itunes:explicit>
   <itunes:block>Yes</itunes:block>
   <item>
+    <title>【ニュース】AIバブルが崩れたら、データセンターは誰が持つ？</title>
+    <description>AI投資の主役は変わるのか。データセンターの設備投資を、建物と電力とお金の流れから読み解きます。バブル崩壊シナリオで、不動産開発のどこが強くてどこが脆いのか。建てる会社と持つ会社、資金の性格の違いから、街に残るものを見ていきます。
+
+音声：VOICEVOX:青山龍星／BGM：自作</description>
+    <enclosure url="https://github.com/KOHTEN-ad/fudosan-radio/releases/download/2026-12-30/2026-12-30-5.mp3" length="4519330" type="audio/mpeg"/>
+    <guid isPermaLink="false">2026-12-30-5</guid>
+    <pubDate>Sun, 27 Dec 2026 08:42:59 +0900</pubDate>
+    <itunes:duration>564</itunes:duration>
+  </item>
+  <item>
+    <title>【事例】埋立地は、なぜ50年かけて街になる？</title>
+    <description>みなとみらい21は、50年以上かけて埋立地を街にした公民連携の事例です。土地を買わずに公共空間を先に整える仕組み、半世紀かかる事業の資金回収、そして埋立地ゆえの地盤の制約。表面の華やかさの裏にある時間とリスクの配分を読み解きます。
+
+音声：VOICEVOX:青山龍星／BGM：自作</description>
+    <enclosure url="https://github.com/KOHTEN-ad/fudosan-radio/releases/download/2026-12-30/2026-12-30-4.mp3" length="3763857" type="audio/mpeg"/>
+    <guid isPermaLink="false">2026-12-30-4</guid>
+    <pubDate>Sun, 27 Dec 2026 08:41:59 +0900</pubDate>
+    <itunes:duration>470</itunes:duration>
+  </item>
+  <item>
+    <title>【本編】空室率と利回り、金利上昇で先に動くのはどっち？</title>
+    <description>金利が上がると、不動産価格は利回り（キャップレート）が先に反応し、空室率と賃料は遅れて動く。この時間差を、需給のクッションと利回りの逆算モデルで読み解く。賃料が下がる前に価格が下がる構造と、その後に来る空室率の分かれ目を整理する回です。
+
+音声：VOICEVOX:青山龍星／BGM：自作</description>
+    <enclosure url="https://github.com/KOHTEN-ad/fudosan-radio/releases/download/2026-12-30/2026-12-30-3.mp3" length="5121607" type="audio/mpeg"/>
+    <guid isPermaLink="false">2026-12-30-3</guid>
+    <pubDate>Sun, 27 Dec 2026 08:40:59 +0900</pubDate>
+    <itunes:duration>640</itunes:duration>
+  </item>
+  <item>
+    <title>【本編】駅のキャパと容積率、先に限界が来るのはどっち？</title>
+    <description>駅前の再開発で容積率が緩和され、どんどんビルが高くなる。でも駅はそのまま。実は、街の床面積を決めているのは駅の処理能力かもしれない。駅の値段の決まり方と公共貢献の交換条件を組み合わせ、乗降客数と床面積の比からボトルネックを検証します。
+
+音声：VOICEVOX:青山龍星／BGM：自作</description>
+    <enclosure url="https://github.com/KOHTEN-ad/fudosan-radio/releases/download/2026-12-30/2026-12-30-2.mp3" length="5067064" type="audio/mpeg"/>
+    <guid isPermaLink="false">2026-12-30-2</guid>
+    <pubDate>Sun, 27 Dec 2026 08:39:59 +0900</pubDate>
+    <itunes:duration>633</itunes:duration>
+  </item>
+  <item>
+    <title>【本編】定期借地の地代は、土地代のどこまで払う？</title>
+    <description>定期借地権の三つの型を整理し、地代の現在価値が土地代の何割に当たるかをモデル計算で確かめます。割安に見える権利金と地代の裏で、開発利益がどの時点に、誰に、いくら発生しているのか。地代と権利金の場所を地図にすると、街の開発の損得が別の顔で見えてきます。
+
+音声：VOICEVOX:青山龍星／BGM：自作</description>
+    <enclosure url="https://github.com/KOHTEN-ad/fudosan-radio/releases/download/2026-12-30/2026-12-30-1.mp3" length="5090881" type="audio/mpeg"/>
+    <guid isPermaLink="false">2026-12-30-1</guid>
+    <pubDate>Sun, 27 Dec 2026 08:38:59 +0900</pubDate>
+    <itunes:duration>636</itunes:duration>
+  </item>
+  <item>
     <title>【ニュース】AIが街を変える？データセンターの光と影</title>
     <description>AIブームがデータセンター投資を加速させる一方、電力の安定供給と脱炭素というジレンマに直面している。巨額投資の裏側で、建設費高騰や金利上昇が開発の採算をどう変えるのか。不動産開発の視点から、AI需要が街に与える影響とリスクを読み解く。
 
