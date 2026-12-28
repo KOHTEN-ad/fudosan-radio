@@ -10,6 +10,56 @@
   <itunes:explicit>false</itunes:explicit>
   <itunes:block>Yes</itunes:block>
   <item>
+    <title>【ニュース】同じ区なのに、なぜ街は別物になる？</title>
+    <description>渋谷区の再開発と、手つかずの街並み。同じ行政区なのに、なぜ街の姿はここまで違うのか。土地の整え方、事業の進め方、そして「誰が決めるか」の違いから読み解きます。
+
+音声：VOICEVOX:青山龍星／BGM：自作</description>
+    <enclosure url="https://github.com/KOHTEN-ad/fudosan-radio/releases/download/2026-12-31/2026-12-31-5.mp3" length="3949847" type="audio/mpeg"/>
+    <guid isPermaLink="false">2026-12-31-5</guid>
+    <pubDate>Mon, 28 Dec 2026 08:50:50 +0900</pubDate>
+    <itunes:duration>493</itunes:duration>
+  </item>
+  <item>
+    <title>【事例】駅と街を一緒に作って、借金はどう返す？</title>
+    <description>コペンハーゲンの都市開発公社は、駅を作り、街を作り、その上がりで借金を返す。土地を売って終わりではなく、駅の利用者と街の価値を長く育てるモデルだ。誰がリスクを負い、何が日本と違うのか。都市開発の資金回収の仕組みを読み解く。
+
+音声：VOICEVOX:青山龍星／BGM：自作</description>
+    <enclosure url="https://github.com/KOHTEN-ad/fudosan-radio/releases/download/2026-12-31/2026-12-31-4.mp3" length="5046158" type="audio/mpeg"/>
+    <guid isPermaLink="false">2026-12-31-4</guid>
+    <pubDate>Mon, 28 Dec 2026 08:49:50 +0900</pubDate>
+    <itunes:duration>630</itunes:duration>
+  </item>
+  <item>
+    <title>【本編】データセンターは、なぜ簡単に撤退できない？</title>
+    <description>AIを支えるデータセンターは、電力という縛りと技術の陳腐化という二重の制約を抱えています。長期契約の残存期間と設備更新費用を現在価値で計算すると、撤退コストがどれほど膨らむのか。表面の華やかさの裏にある、設備投資の重さを読み解きます。
+
+音声：VOICEVOX:青山龍星／BGM：自作</description>
+    <enclosure url="https://github.com/KOHTEN-ad/fudosan-radio/releases/download/2026-12-31/2026-12-31-3.mp3" length="5264545" type="audio/mpeg"/>
+    <guid isPermaLink="false">2026-12-31-3</guid>
+    <pubDate>Mon, 28 Dec 2026 08:48:50 +0900</pubDate>
+    <itunes:duration>657</itunes:duration>
+  </item>
+  <item>
+    <title>【本編】タワマンの建て替え、自己負担はなぜ増える？</title>
+    <description>タワマンには「建物の老い」と「人の老い」という二つの老いがある。2026年の区分所有法改正で建て替え決議は通りやすくなるが、余剰容積のないタワマンでは負担額が跳ね上がる。決議の壁と費用の壁、どちらが本当の障害なのかを数字で読み解きます。
+
+音声：VOICEVOX:青山龍星／BGM：自作</description>
+    <enclosure url="https://github.com/KOHTEN-ad/fudosan-radio/releases/download/2026-12-31/2026-12-31-2.mp3" length="4166776" type="audio/mpeg"/>
+    <guid isPermaLink="false">2026-12-31-2</guid>
+    <pubDate>Mon, 28 Dec 2026 08:47:50 +0900</pubDate>
+    <itunes:duration>520</itunes:duration>
+  </item>
+  <item>
+    <title>【本編】中止できない再開発、何が判断を歪める？</title>
+    <description>再開発が金利や建設費の変化で立ち止まるとき、なぜ「もったいない」という感覚が損得計算を狂わせるのか。サンクコストが延期や中止の判断にどう影響するかを、金利と建設費の感応度を比較しながら読み解きます。
+
+音声：VOICEVOX:青山龍星／BGM：自作</description>
+    <enclosure url="https://github.com/KOHTEN-ad/fudosan-radio/releases/download/2026-12-31/2026-12-31-1.mp3" length="4149008" type="audio/mpeg"/>
+    <guid isPermaLink="false">2026-12-31-1</guid>
+    <pubDate>Mon, 28 Dec 2026 08:46:50 +0900</pubDate>
+    <itunes:duration>518</itunes:duration>
+  </item>
+  <item>
     <title>【ニュース】AIバブルが崩れたら、データセンターは誰が持つ？</title>
     <description>AI投資の主役は変わるのか。データセンターの設備投資を、建物と電力とお金の流れから読み解きます。バブル崩壊シナリオで、不動産開発のどこが強くてどこが脆いのか。建てる会社と持つ会社、資金の性格の違いから、街に残るものを見ていきます。
 
