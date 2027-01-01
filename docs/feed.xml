@@ -10,6 +10,56 @@
   <itunes:explicit>false</itunes:explicit>
   <itunes:block>Yes</itunes:block>
   <item>
+    <title>【ニュース】再開発ラッシュ、なぜ同時に進むのか？</title>
+    <description>2027年も都心や地方都市で再開発が相次ぐ。なぜ今、同じ時期に開発が集中するのか。金利・建設費・テナント需要の三つの条件から、街が一斉に変わるカラクリを読み解く。
+
+音声：VOICEVOX:青山龍星／BGM：自作</description>
+    <enclosure url="https://github.com/KOHTEN-ad/fudosan-radio/releases/download/2027-01-04/2027-01-04-5.mp3" length="4543978" type="audio/mpeg"/>
+    <guid isPermaLink="false">2027-01-04-5</guid>
+    <pubDate>Fri, 01 Jan 2027 10:27:43 +0900</pubDate>
+    <itunes:duration>567</itunes:duration>
+  </item>
+  <item>
+    <title>【事例】六本木ヒルズは、なぜ20年かかったのか？</title>
+    <description>六本木ヒルズは、地権者400人以上との長い交渉と、権利変換という仕組みを経て生まれた。なぜ日本の再開発は時間がかかるのか。土地区画整理事業との違い、減歩と保留地の計算、そして「待つ」ことのコストを、数字のモデルで読み解く。
+
+音声：VOICEVOX:青山龍星／BGM：自作</description>
+    <enclosure url="https://github.com/KOHTEN-ad/fudosan-radio/releases/download/2027-01-04/2027-01-04-4.mp3" length="4462271" type="audio/mpeg"/>
+    <guid isPermaLink="false">2027-01-04-4</guid>
+    <pubDate>Fri, 01 Jan 2027 10:26:43 +0900</pubDate>
+    <itunes:duration>557</itunes:duration>
+  </item>
+  <item>
+    <title>【本編】GK-TKとレバレッジ、二重課税はなぜ避けられる？</title>
+    <description>匿名組合の税制と借入金利の差を組み合わせると、投資家の手取りはどう変わるのか。GK-TKスキームの仕組みを整理し、レバレッジが利回りを増幅する計算を試算。二重課税回避と利回り増幅が両立する条件と、その裏側にあるリスクを読み解きます。
+
+音声：VOICEVOX:青山龍星／BGM：自作</description>
+    <enclosure url="https://github.com/KOHTEN-ad/fudosan-radio/releases/download/2027-01-04/2027-01-04-3.mp3" length="4440756" type="audio/mpeg"/>
+    <guid isPermaLink="false">2027-01-04-3</guid>
+    <pubDate>Fri, 01 Jan 2027 10:25:43 +0900</pubDate>
+    <itunes:duration>555</itunes:duration>
+  </item>
+  <item>
+    <title>【本編】Jリートの分配金利回りと逆ざや、先に破綻するのはどっち？</title>
+    <description>Jリートの分配金利回りは5%前後、借入金利は2%前後。一見「逆ざや」のように見えるのに、なぜ分配金は出続けるのか。LTVと金利上昇の感応度から耐久力を試算し、レバレッジの功罪を読み解きます。
+
+音声：VOICEVOX:青山龍星／BGM：自作</description>
+    <enclosure url="https://github.com/KOHTEN-ad/fudosan-radio/releases/download/2027-01-04/2027-01-04-2.mp3" length="5338120" type="audio/mpeg"/>
+    <guid isPermaLink="false">2027-01-04-2</guid>
+    <pubDate>Fri, 01 Jan 2027 10:24:43 +0900</pubDate>
+    <itunes:duration>667</itunes:duration>
+  </item>
+  <item>
+    <title>【本編】海外投資家は、なぜヘッジして東京のビルを買う？</title>
+    <description>東京のビルを買う海外投資家は、為替の変動を避けるためにヘッジコストを払います。金利差が広がるほどコストは膨らみ、物件の利回りを上回ることも。それでも買う理由を、イールドスプレッドとヘッジコストの差から読み解きます。ヘッジ込のリターンがどこで決まるのか、数字のモデルで検証します。
+
+音声：VOICEVOX:青山龍星／BGM：自作</description>
+    <enclosure url="https://github.com/KOHTEN-ad/fudosan-radio/releases/download/2027-01-04/2027-01-04-1.mp3" length="3895524" type="audio/mpeg"/>
+    <guid isPermaLink="false">2027-01-04-1</guid>
+    <pubDate>Fri, 01 Jan 2027 10:23:43 +0900</pubDate>
+    <itunes:duration>486</itunes:duration>
+  </item>
+  <item>
     <title>【ニュース】追徴課税されたのは、なぜ「意図」じゃないのか？</title>
     <description>野村不動産に約8000万円の所得隠しと約2400万円の追徴課税が報じられました。ビル用地取得をめぐる税務の話を入り口に、不動産会社が税務署と争うとき何を争点にするのか、その数字がどこから来るのかを読み解きます。
 
