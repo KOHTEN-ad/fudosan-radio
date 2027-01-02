@@ -10,6 +10,56 @@
   <itunes:explicit>false</itunes:explicit>
   <itunes:block>Yes</itunes:block>
   <item>
+    <title>【ニュース】日本橋の再開発は、なぜ「空が狭く」なるのか？</title>
+    <description>日本橋で再開発が進む一方、街の空は狭くなっていると言われます。三井と三菱の陣取り合戦の裏で、実際に何が起きているのか。再開発の「公共貢献」と「容積率」の交換条件を読み解き、本当の被害者は誰なのかを考えます。
+
+音声：VOICEVOX:青山龍星／BGM：自作</description>
+    <enclosure url="https://github.com/KOHTEN-ad/fudosan-radio/releases/download/2027-01-05/2027-01-05-5.mp3" length="4064587" type="audio/mpeg"/>
+    <guid isPermaLink="false">2027-01-05-5</guid>
+    <pubDate>Sat, 02 Jan 2027 10:16:38 +0900</pubDate>
+    <itunes:duration>507</itunes:duration>
+  </item>
+  <item>
+    <title>【事例】虎ノ門の再開発は、なぜ20年越しで完成したのか</title>
+    <description>虎ノ門・麻布台ヒルズは、都市再生特区の容積緩和をテコに実現した大型複合開発です。容積率の交換条件、長い準備期間の資金回収、公共貢献の配分という三つの論点から、超高層開発のカラクリとその限界を読み解きます。
+
+音声：VOICEVOX:青山龍星／BGM：自作</description>
+    <enclosure url="https://github.com/KOHTEN-ad/fudosan-radio/releases/download/2027-01-05/2027-01-05-4.mp3" length="5166956" type="audio/mpeg"/>
+    <guid isPermaLink="false">2027-01-05-4</guid>
+    <pubDate>Sat, 02 Jan 2027 10:15:38 +0900</pubDate>
+    <itunes:duration>645</itunes:duration>
+  </item>
+  <item>
+    <title>【本編】中国の不況は、東京の建設費を下げるのか？</title>
+    <description>中国の需要減で鋼材が余り、輸出が増えていると言われます。では東京の建設費も下がるのか。鋼材価格が建築費に伝わるまでの時間差と、労務費や為替という別の変数を分けて考えます。建設費の先行きを読むとき、どこを見ればいいのかを整理します。
+
+音声：VOICEVOX:青山龍星／BGM：自作</description>
+    <enclosure url="https://github.com/KOHTEN-ad/fudosan-radio/releases/download/2027-01-05/2027-01-05-3.mp3" length="4500932" type="audio/mpeg"/>
+    <guid isPermaLink="false">2027-01-05-3</guid>
+    <pubDate>Sat, 02 Jan 2027 10:14:38 +0900</pubDate>
+    <itunes:duration>562</itunes:duration>
+  </item>
+  <item>
+    <title>【本編】含み益の時価注記は、決算書のどこを歪める？</title>
+    <description>含み益を時価で注記する会計と、売却益に頼る利益の質。同じ純資産でも、そこに「売っていない利益」がどれだけ混ざっているかで中身は変わります。時価注記の検証と売却益依存の構造を組み合わせ、株主からの圧力がなぜ強まるのか、決算書のどこを見ると歪みが見えるのかを読み解きます。
+
+音声：VOICEVOX:青山龍星／BGM：自作</description>
+    <enclosure url="https://github.com/KOHTEN-ad/fudosan-radio/releases/download/2027-01-05/2027-01-05-2.mp3" length="4597901" type="audio/mpeg"/>
+    <guid isPermaLink="false">2027-01-05-2</guid>
+    <pubDate>Sat, 02 Jan 2027 10:13:38 +0900</pubDate>
+    <itunes:duration>574</itunes:duration>
+  </item>
+  <item>
+    <title>【本編】金利上昇で強いのは、売って回す型か持ち続ける型か？</title>
+    <description>資産回転型と保有型の不動産モデルを、ROEの分解と有利子負債倍率から比べます。金利が上がると、どちらのモデルが先に苦しくなるのか。回転型の「スピードの前提」と保有型の「金利固定のクッション」を、数字のモデルで確かめていきます。
+
+音声：VOICEVOX:青山龍星／BGM：自作</description>
+    <enclosure url="https://github.com/KOHTEN-ad/fudosan-radio/releases/download/2027-01-05/2027-01-05-1.mp3" length="4452250" type="audio/mpeg"/>
+    <guid isPermaLink="false">2027-01-05-1</guid>
+    <pubDate>Sat, 02 Jan 2027 10:12:38 +0900</pubDate>
+    <itunes:duration>556</itunes:duration>
+  </item>
+  <item>
     <title>【ニュース】再開発ラッシュ、なぜ同時に進むのか？</title>
     <description>2027年も都心や地方都市で再開発が相次ぐ。なぜ今、同じ時期に開発が集中するのか。金利・建設費・テナント需要の三つの条件から、街が一斉に変わるカラクリを読み解く。
 
